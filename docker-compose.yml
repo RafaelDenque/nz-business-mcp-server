@@ -1,0 +1,16 @@
+services:
+  php:
+    build:
+      context: .
+    environment:
+      APP_URL: ${APP_URL}
+    image: nz-business-mcp-server:${IMAGE_TAG:-latest}
+    ports:
+      - '127.0.0.1:8080:80'
+    restart: unless-stopped
+    volumes:
+      - ${APP_MOUNT:-.:/var/www}
+
+networks:
+  default:
+    driver: bridge
