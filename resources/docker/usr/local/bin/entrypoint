@@ -1,0 +1,22 @@
+#!/bin/sh
+set -e
+
+environment=${APP_ENV:-$(sed -n 's/^APP_ENV=//p' .env 2>/dev/null | tr -d "\"'\r")}
+
+if [ "$#" -eq 0 ]; then
+    set -- supervisord \
+      --configuration /etc/supervisord.conf \
+      --nodaemon \
+      --pidfile /tmp/supervisord.pid \
+      --user root
+
+    [ -f composer.json ] && [ ! -d vendor ] && composer install
+
+    su -s /bin/sh www-data -c 'php /var/www/artisan migrate --force'
+
+    if [ "$environment" != "local" ]; then
+        su -s /bin/sh www-data -c 'php /var/www/artisan optimize'
+    fi
+fi
+
+exec "$@"
