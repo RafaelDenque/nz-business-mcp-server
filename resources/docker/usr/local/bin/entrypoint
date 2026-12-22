@@ -3,12 +3,6 @@ set -e
 
 environment=${APP_ENV:-$(sed -n 's/^APP_ENV=//p' .env 2>/dev/null | tr -d "\"'\r")}
 
-if [ "$environment" = "local" ]; then
-    ln -sf "$PHP_INI_DIR/php.ini-development" "$PHP_INI_DIR/php.ini"
-else
-    ln -sf "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
-fi
-
 if [ "$#" -eq 0 ]; then
     set -- supervisord \
       --configuration /etc/supervisord.conf \
@@ -17,10 +11,6 @@ if [ "$#" -eq 0 ]; then
       --user root
 
     [ -f composer.json ] && [ ! -d vendor ] && composer install
-
-    touch database/database.sqlite
-
-    chown www-data:www-data database database/database.sqlite
 
     su -s /bin/sh www-data -c 'php /var/www/artisan migrate --force'
 

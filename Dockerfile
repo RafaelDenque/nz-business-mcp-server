@@ -22,8 +22,14 @@ RUN apk upgrade --no-cache \
  && apk add --no-cache \
     git \
     nginx \
-    sqlite \
     supervisor \
+ && apk add --no-cache --virtual cache $PHPIZE_DEPS \
+ && docker-php-ext-install pdo_mysql \
+ && pecl install redis \
+ && docker-php-ext-enable redis \
+ && apk del --no-network cache \
+ && rm -rf /tmp/pear \
+ && cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
  && ln -s /var/www/artisan /usr/local/bin/artisan \
  && rm -rf /var/www/html /var/www/localhost
 

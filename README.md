@@ -16,7 +16,7 @@ docker compose up -d --build
 docker compose exec php artisan key:generate
 ```
 
-The first start installs the Composer packages, so give it a minute or two. The app is then at <http://localhost:8080>.
+This starts the app with MySQL and Redis. The first start sets up the database and installs the Composer packages, so give it a minute or two. The app is then at <http://localhost:8080>.
 
 ## Licence
 
