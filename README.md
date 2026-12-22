@@ -19,6 +19,8 @@ docker compose exec php artisan passport:keys
 
 This starts the app with MySQL and Redis. The first start sets up the database and installs the Composer packages, so give it a minute or two. The app is then at <http://localhost:8080>.
 
+Sign-in uses GitHub. [Create an OAuth app](https://github.com/settings/applications/new) with `http://localhost:8080/login/github/callback` as the callback URL, then set `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` in `.env`.
+
 ## Licence
 
 Released under the [MIT Licence](LICENSE).
